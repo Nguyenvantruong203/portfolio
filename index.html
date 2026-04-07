@@ -3,45 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nguyen Van Truong | Portfolio</title>
+    <title>Nguyen Van Truong | Frontend Portfolio</title>
 
     <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <meta name="description" content="Nguyen Van Truong - Full-stack Web Developer (Intern/Fresher). Laravel, VueJS, MySQL, VNPay, WebSockets, Gemini API." />
+    <meta
+      name="description"
+      content="Nguyen Van Truong - Frontend Developer Intern. VueJS, NextJS, TypeScript, kiosk/POS systems, scalable UI architecture, API integration, and real-world project experience."
+    />
 
     <style>
-      /* Smooth scrolling */
-      html { scroll-behavior: smooth; }
-      
-      /* Modern 2026 animations */
+      html {
+        scroll-behavior: smooth;
+      }
+
       @keyframes float {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-20px); }
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-18px);
+        }
       }
-      
+
       @keyframes gradient-shift {
-        0%, 100% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
       }
-      
+
       @keyframes gradient-glow {
-        0%, 100% { 
+        0%,
+        100% {
           transform: translate(-50%, 0) scale(1);
           opacity: 0.2;
         }
-        50% { 
+        50% {
           transform: translate(-50%, -10px) scale(1.05);
-          opacity: 0.25;
+          opacity: 0.26;
         }
       }
-      
+
       @keyframes pulse-glow {
-        0%, 100% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.4), 0 0 80px rgba(16, 185, 129, 0.2); }
-        50% { box-shadow: 0 0 60px rgba(99, 102, 241, 0.6), 0 0 120px rgba(16, 185, 129, 0.3); }
+        0%,
+        100% {
+          box-shadow: 0 0 40px rgba(99, 102, 241, 0.35),
+            0 0 80px rgba(16, 185, 129, 0.14);
+        }
+        50% {
+          box-shadow: 0 0 60px rgba(99, 102, 241, 0.5),
+            0 0 120px rgba(16, 185, 129, 0.22);
+        }
       }
-      
-      /* Fade-in animations for scroll */
+
       @keyframes fadeInUp {
         from {
           opacity: 0;
@@ -52,73 +72,81 @@
           transform: translateY(0);
         }
       }
-      
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      
-      /* Scroll reveal setup */
+
       .scroll-reveal {
         opacity: 0;
         transform: translateY(30px);
       }
-      
+
       .scroll-reveal.revealed {
         animation: fadeInUp 0.6s ease-out forwards;
       }
-      
-      .scroll-reveal-delay-1 { animation-delay: 0.1s; }
-      .scroll-reveal-delay-2 { animation-delay: 0.2s; }
-      .scroll-reveal-delay-3 { animation-delay: 0.3s; }
-      .scroll-reveal-delay-4 { animation-delay: 0.4s; }
-      
-      .animate-float { animation: float 6s ease-in-out infinite; }
-      
+
+      .scroll-reveal-delay-1 {
+        animation-delay: 0.1s;
+      }
+      .scroll-reveal-delay-2 {
+        animation-delay: 0.2s;
+      }
+      .scroll-reveal-delay-3 {
+        animation-delay: 0.3s;
+      }
+      .scroll-reveal-delay-4 {
+        animation-delay: 0.4s;
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
       .gradient-border {
         background: linear-gradient(90deg, #6366f1, #10b981, #6366f1);
         background-size: 200% 200%;
         animation: gradient-shift 3s ease infinite;
       }
-      
-      /* Enhanced hover effects */
+
       .card-hover {
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         position: relative;
       }
-      
+
       .card-hover::before {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
         padding: 1px;
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(16, 185, 129, 0.3));
-        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        background: linear-gradient(
+          135deg,
+          rgba(99, 102, 241, 0.28),
+          rgba(16, 185, 129, 0.2)
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
         opacity: 0;
         transition: opacity 0.4s ease;
       }
-      
+
       .card-hover:hover {
         transform: translateY(-8px) scale(1.01);
-        box-shadow: 0 24px 48px rgba(99, 102, 241, 0.25), 0 12px 24px rgba(16, 185, 129, 0.15);
+        box-shadow: 0 24px 48px rgba(99, 102, 241, 0.18),
+          0 12px 24px rgba(16, 185, 129, 0.12);
       }
-      
+
       .card-hover:hover::before {
         opacity: 1;
       }
-      
-      /* Button micro-interactions */
+
       .btn-primary {
         position: relative;
         overflow: hidden;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
-      
+
       .btn-primary::before {
-        content: '';
+        content: "";
         position: absolute;
         top: 50%;
         left: 50%;
@@ -129,73 +157,69 @@
         transform: translate(-50%, -50%);
         transition: width 0.6s ease, height 0.6s ease;
       }
-      
+
       .btn-primary:hover::before {
         width: 300px;
         height: 300px;
       }
-      
+
       .btn-primary:hover {
         transform: translateY(-2px);
         box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
       }
-      
+
       .btn-primary:active {
         transform: translateY(0);
       }
-      
+
       .btn-secondary {
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         position: relative;
       }
-      
+
       .btn-secondary::after {
-        content: '';
+        content: "";
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
         bottom: 0;
-        background: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.08);
         border-radius: inherit;
         opacity: 0;
         transition: opacity 0.3s ease;
       }
-      
+
       .btn-secondary:hover::after {
         opacity: 1;
       }
-      
+
       .btn-secondary:hover {
         transform: translateY(-2px);
         border-color: rgba(99, 102, 241, 0.5);
       }
-      
-      /* Glassmorphism */
+
       .glass {
         background: rgba(255, 255, 255, 0.05);
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.08);
       }
-      
-      /* Avatar glow effect */
+
       .avatar-glow {
         animation: pulse-glow 3s ease-in-out infinite;
       }
-      
-      /* Animated background gradients */
+
       .gradient-animated {
         animation: gradient-glow 8s ease-in-out infinite;
       }
-      
-      /* Nav link hover */
+
       nav a {
         position: relative;
         transition: color 0.3s ease;
       }
-      
+
       nav a::after {
-        content: '';
+        content: "";
         position: absolute;
         bottom: -4px;
         left: 0;
@@ -204,19 +228,9 @@
         background: linear-gradient(90deg, #6366f1, #10b981);
         transition: width 0.3s ease;
       }
-      
+
       nav a:hover::after {
         width: 100%;
-      }
-      
-      /* Skill bar animation */
-      @keyframes fillBar {
-        from { width: 0; }
-        to { width: var(--target-width); }
-      }
-      
-      .skill-bar {
-        animation: fillBar 1.5s ease-out forwards;
       }
     </style>
   </head>
@@ -225,8 +239,8 @@
     <!-- Top gradient -->
     <div class="pointer-events-none fixed inset-0 -z-10">
       <div class="gradient-animated absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl"></div>
-      <div class="gradient-animated absolute top-32 right-10 h-[420px] w-[420px] rounded-full bg-emerald-400/10 blur-3xl" style="animation-delay: 1s;"></div>
-      <div class="gradient-animated absolute bottom-32 left-10 h-[360px] w-[360px] rounded-full bg-purple-500/10 blur-3xl" style="animation-delay: 2s;"></div>
+      <div class="gradient-animated absolute top-32 right-10 h-[420px] w-[420px] rounded-full bg-emerald-400/10 blur-3xl" style="animation-delay: 1s"></div>
+      <div class="gradient-animated absolute bottom-32 left-10 h-[360px] w-[360px] rounded-full bg-purple-500/10 blur-3xl" style="animation-delay: 2s"></div>
     </div>
 
     <!-- Navbar -->
@@ -238,7 +252,7 @@
           </span>
           <div class="leading-tight">
             <div class="text-sm font-semibold">Nguyen Van Truong</div>
-            <div class="text-xs text-slate-300">Full-stack Web Developer</div>
+            <div class="text-xs text-slate-300">Frontend Developer Intern</div>
           </div>
         </a>
 
@@ -266,23 +280,20 @@
     <!-- Hero -->
     <main id="top" class="mx-auto max-w-6xl px-4">
       <section class="py-12 md:py-20">
-        <!-- Modern Hero Layout with Avatar -->
         <div class="grid gap-8 md:grid-cols-12 md:items-center">
-          <!-- Left Column - Avatar & Status -->
+          <!-- Left Column -->
           <div class="md:col-span-4 flex flex-col items-center md:items-start">
-            <!-- Avatar with animated border -->
             <div class="relative">
               <div class="gradient-border absolute inset-0 rounded-3xl p-[3px]">
                 <div class="h-full w-full rounded-3xl bg-slate-950"></div>
               </div>
               <div class="relative">
-                <img 
-                  src="images/avatar.jpeg" 
-                  alt="Nguyen Van Truong" 
+                <img
+                  src="images/avatar.jpeg"
+                  alt="Nguyen Van Truong"
                   class="relative w-72 h-76 rounded-3xl object-cover avatar-glow"
                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22256%22 height=%22256%22%3E%3Crect fill=%22%23334155%22 width=%22256%22 height=%22256%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2264%22 fill=%22%2394a3b8%22%3ENVT%3C/text%3E%3C/svg%3E'"
                 />
-                <!-- Status badge -->
                 <div class="absolute -bottom-2 -right-2 flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-white shadow-lg">
                   <span class="inline-block h-2 w-2 rounded-full bg-white animate-pulse"></span>
                   Available
@@ -290,15 +301,14 @@
               </div>
             </div>
 
-            <!-- Quick Stats -->
-            <div class="mt-6 grid grid-cols-3 gap-3 w-full max-w-xs">
+            <div class="mt-6 grid w-full max-w-xs grid-cols-3 gap-3">
               <div class="glass rounded-xl p-3 text-center card-hover">
                 <div class="text-2xl font-bold text-indigo-300">3+</div>
                 <div class="text-xs text-slate-400">Projects</div>
               </div>
               <div class="glass rounded-xl p-3 text-center card-hover">
-                <div class="text-2xl font-bold text-emerald-300">6m</div>
-                <div class="text-xs text-slate-400">Experience</div>
+                <div class="text-2xl font-bold text-emerald-300">2</div>
+                <div class="text-xs text-slate-400">Internships</div>
               </div>
               <div class="glass rounded-xl p-3 text-center card-hover">
                 <div class="text-2xl font-bold text-purple-300">10+</div>
@@ -307,30 +317,28 @@
             </div>
           </div>
 
-          <!-- Right Column - Info -->
+          <!-- Right Column -->
           <div class="md:col-span-8">
             <div class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm text-slate-200 ring-1 ring-white/10">
               <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-              Open to Intern / Fresher Web Developer roles
+              Open to Frontend Intern opportunities
             </div>
 
             <h1 class="mt-5 text-4xl font-bold tracking-tight md:text-6xl leading-tight">
               Hi, I'm <span class="bg-gradient-to-r from-indigo-300 via-purple-300 to-emerald-300 bg-clip-text text-transparent">Truong</span>
             </h1>
-            
+
             <h2 class="mt-3 text-2xl md:text-3xl font-semibold text-slate-300">
-              Full-stack Developer specializing in <span class="text-indigo-300">Laravel</span> & <span class="text-emerald-300">VueJS</span>
+              Frontend Developer specializing in <span class="text-indigo-300">VueJS</span> & <span class="text-emerald-300">modern UI architecture</span>
             </h2>
 
-            <p class="mt-5 max-w-2xl text-lg text-slate-300 leading-relaxed">
-              Final-year IT student crafting production-ready web applications. Expert in RESTful APIs, database architecture, 
-              payment integrations (VNPay), real-time features (WebSockets), and AI-powered solutions (Google Gemini).
+            <p class="mt-5 max-w-3xl text-lg text-slate-300 leading-relaxed">
+IT graduate with hands-on experience building real-world kiosk/POS systems and scalable web applications. Skilled in component-based architecture, event-driven navigation, API integration, and developing touch-friendly user interfaces for real-world environments.
             </p>
 
-            <!-- CTA Buttons -->
             <div class="mt-8 flex flex-wrap gap-4">
               <a
-                href="mailto:truongvjp195@gmail.com"
+                href="mailto:nguyentruongoug.dev@gmail.com"
                 class="btn-primary inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-indigo-500/30"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -369,17 +377,16 @@
               </a>
             </div>
 
-            <!-- Tech badges -->
             <div class="mt-8 flex flex-wrap gap-2">
               <span class="glass rounded-lg px-3 py-2 text-sm font-medium">📍 Hanoi, Vietnam</span>
-              <span class="glass rounded-lg px-3 py-2 text-sm font-medium">🎓 Final-year Student</span>
+              <span class="glass rounded-lg px-3 py-2 text-sm font-medium">🎓 Graduated</span>
               <span class="glass rounded-lg px-3 py-2 text-sm font-medium">🌐 Aptis ESOL B2</span>
-              <span class="glass rounded-lg px-3 py-2 text-sm font-medium">⚡ Fast Learner</span>
+              <span class="glass rounded-lg px-3 py-2 text-sm font-medium">⚡ VueJS / NextJS / TypeScript</span>
             </div>
           </div>
         </div>
 
-        <!-- Bento Grid - Focus Areas -->
+        <!-- Bento Grid -->
         <div class="mt-16 grid gap-4 md:grid-cols-4">
           <div class="glass rounded-2xl p-6 card-hover md:col-span-2 scroll-reveal scroll-reveal-delay-1">
             <div class="flex items-center gap-3 mb-4">
@@ -393,19 +400,19 @@
             <ul class="space-y-3 text-sm text-slate-300">
               <li class="flex items-start gap-2">
                 <span class="text-emerald-400 mt-0.5">✓</span>
-                <span>RESTful API design & Backend architecture with Laravel</span>
+                <span>Component-based UI architecture with VueJS</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-400 mt-0.5">✓</span>
-                <span>Payment gateway integration (VNPay) with IPN validation</span>
+                <span>Event-driven frontend systems using EventBus (mitt)</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-400 mt-0.5">✓</span>
-                <span>Real-time features using Soketi + Laravel Echo</span>
+                <span>Touch-friendly UI for kiosk and tablet applications</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-400 mt-0.5">✓</span>
-                <span>AI integration with Google Gemini API</span>
+                <span>API integration and frontend data flow handling</span>
               </li>
             </ul>
           </div>
@@ -426,15 +433,15 @@
               </div>
               <div class="flex justify-between">
                 <span>Role</span>
-                <span class="font-semibold text-white">Full-stack</span>
+                <span class="font-semibold text-white">Frontend</span>
               </div>
               <div class="flex justify-between">
                 <span>Status</span>
                 <span class="font-semibold text-emerald-400">Available</span>
               </div>
               <div class="flex justify-between">
-                <span>Response</span>
-                <span class="font-semibold text-white">24h</span>
+                <span>Focus</span>
+                <span class="font-semibold text-white">Intern</span>
               </div>
             </div>
           </div>
@@ -446,10 +453,10 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                 </svg>
               </div>
-              <div class="text-lg font-semibold">Goals</div>
+              <div class="text-lg font-semibold">Goal</div>
             </div>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Build production-grade applications, master software architecture, and contribute meaningfully to real-world projects.
+              Build reliable frontend products, strengthen software architecture thinking, and grow into a dependable frontend developer.
             </p>
           </div>
         </div>
@@ -465,12 +472,11 @@
         <div class="mt-5 grid gap-4 md:grid-cols-3">
           <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 md:col-span-2">
             <p class="text-slate-300">
-              I’m a final-year IT student at the University of Greenwich (2021–2025). I build full-stack web apps with Laravel and VueJS,
-              focusing on clean architecture, scalable APIs, secure integrations, and user-friendly UI.
+I’m a graduate in Information Technology from the University of Greenwich (2021–2025), focused on frontend development using VueJS and modern web technologies. I enjoy building maintainable UI, handling complex frontend flows, and working with real-world product structures.
             </p>
             <p class="mt-4 text-slate-300">
-              My strongest project is <span class="font-semibold text-white">LearnSphere</span> — an LMS + e-commerce platform with VNPay payments,
-              revenue sharing, real-time chat, and AI quiz generation.
+              My strongest practical experience comes from <span class="font-semibold text-white">Simple SO</span> at Zensho HSC — a real kiosk/POS system — and
+              <span class="font-semibold text-white">LearnSphere</span>, a multi-feature e-learning platform with real-time chat, payment integration, and AI-assisted features.
             </p>
           </div>
 
@@ -479,7 +485,7 @@
             <div class="mt-3 space-y-2 text-sm text-slate-300">
               <div class="flex items-center justify-between"><span>Date of birth</span><span>02/11/2003</span></div>
               <div class="flex items-center justify-between"><span>Phone</span><span>0367250665</span></div>
-              <div class="flex items-center justify-between"><span>Email</span><span class="truncate">truongvjp195@gmail.com</span></div>
+              <div class="flex items-center justify-between"><span>Email</span><span class="truncate">nguyentruonguog.dev@gmail.com</span></div>
               <div class="flex items-center justify-between"><span>Location</span><span>Ha Noi</span></div>
             </div>
           </div>
@@ -493,12 +499,10 @@
             <h2 class="text-3xl font-bold">Tech Stack</h2>
             <p class="text-slate-400 mt-1">Technologies I work with daily</p>
           </div>
-          <span class="glass rounded-full px-4 py-2 text-xs">10+ technologies</span>
+          <span class="glass rounded-full px-4 py-2 text-xs">Frontend-oriented stack</span>
         </div>
 
-        <!-- Modern Skills Grid -->
         <div class="grid gap-4 md:grid-cols-3">
-          <!-- Frontend -->
           <div class="glass rounded-2xl p-6 card-hover scroll-reveal scroll-reveal-delay-1">
             <div class="flex items-center gap-3 mb-5">
               <div class="rounded-xl bg-indigo-500/20 p-3 ring-1 ring-indigo-400/30">
@@ -511,47 +515,15 @@
                 <div class="text-xs text-slate-400">User Interface</div>
               </div>
             </div>
-            <div class="space-y-3">
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">VueJS</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">JavaScript/ES6+</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">TailwindCSS</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">NextJS</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-emerald-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
+            <div class="space-y-3 text-sm text-slate-300">
+              <div class="flex items-center justify-between"><span>VueJS</span><span class="text-emerald-300">Strong</span></div>
+              <div class="flex items-center justify-between"><span>TypeScript / JavaScript</span><span class="text-emerald-300">Strong</span></div>
+              <div class="flex items-center justify-between"><span>TailwindCSS</span><span class="text-emerald-300">Strong</span></div>
+              <div class="flex items-center justify-between"><span>NextJS</span><span class="text-indigo-300">Working</span></div>
+              <div class="flex items-center justify-between"><span>Responsive UI</span><span class="text-emerald-300">Strong</span></div>
             </div>
           </div>
 
-          <!-- Backend -->
           <div class="glass rounded-2xl p-6 card-hover scroll-reveal scroll-reveal-delay-2">
             <div class="flex items-center gap-3 mb-5">
               <div class="rounded-xl bg-purple-500/20 p-3 ring-1 ring-purple-400/30">
@@ -560,51 +532,19 @@
                 </svg>
               </div>
               <div>
-                <div class="text-lg font-semibold">Backend</div>
-                <div class="text-xs text-slate-400">Server & APIs</div>
+                <div class="text-lg font-semibold">Architecture</div>
+                <div class="text-xs text-slate-400">System Thinking</div>
               </div>
             </div>
-            <div class="space-y-3">
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">Laravel</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">RESTful API</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">WebSockets</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">VNPay Integration</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-purple-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
+            <div class="space-y-3 text-sm text-slate-300">
+              <div>Event-driven navigation with mitt</div>
+              <div>Layered architecture (UI – Logic – Service – Model)</div>
+              <div>API integration and frontend data flow</div>
+              <div>Touch-friendly interaction for kiosk/tablet UI</div>
+              <div>Component-based structure and maintainability</div>
             </div>
           </div>
 
-          <!-- Database & Tools -->
           <div class="glass rounded-2xl p-6 card-hover scroll-reveal scroll-reveal-delay-3">
             <div class="flex items-center gap-3 mb-5">
               <div class="rounded-xl bg-emerald-500/20 p-3 ring-1 ring-emerald-400/30">
@@ -613,58 +553,26 @@
                 </svg>
               </div>
               <div>
-                <div class="text-lg font-semibold">Database & Tools</div>
+                <div class="text-lg font-semibold">Tools & Supporting Tech</div>
                 <div class="text-xs text-slate-400">Data & Workflow</div>
               </div>
             </div>
-            <div class="space-y-3">
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">MySQL</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">Git/GitHub</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">MongoDB</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">Scrum/Agile</span>
-                <div class="flex gap-1">
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-indigo-400"></div>
-                  <div class="h-1.5 w-8 rounded-full bg-slate-700"></div>
-                </div>
-              </div>
+            <div class="space-y-3 text-sm text-slate-300">
+              <div>Git / GitHub / Scrum</div>
+              <div>Laravel / MySQL / SQLite</div>
+              <div>WebSockets / Soketi / Laravel Echo</div>
+              <div>VNPay API / Google Gemini API</div>
+              <div>Problem solving / Team collaboration</div>
             </div>
           </div>
         </div>
 
-        <!-- Additional Skills Tags -->
         <div class="mt-6 glass rounded-2xl p-6">
           <div class="text-sm font-semibold mb-4 text-slate-300">Also experienced with</div>
           <div class="flex flex-wrap gap-2">
             <span class="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/10">Ant Design</span>
             <span class="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/10">SQL Server</span>
-            <span class="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/10">Gemini AI API</span>
+            <span class="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/10">Gemini API</span>
             <span class="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/10">Laravel Echo</span>
             <span class="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/10">Soketi</span>
             <span class="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/10">Payment Gateway</span>
@@ -679,17 +587,100 @@
         <div class="flex items-end justify-between gap-4 mb-8">
           <div>
             <h2 class="text-3xl font-bold">Featured Projects</h2>
-            <p class="text-slate-400 mt-1">Production-ready applications I've built</p>
+            <p class="text-slate-400 mt-1">Projects aligned with my frontend CV</p>
           </div>
-          <span class="glass rounded-full px-4 py-2 text-xs">2 major projects</span>
+          <span class="glass rounded-full px-4 py-2 text-xs">2 main projects</span>
         </div>
 
         <div class="grid gap-6 md:grid-cols-1">
-          <!-- LearnSphere - Featured -->
+          <!-- Simple SO -->
           <article class="glass rounded-3xl p-8 card-hover border-2 border-indigo-500/20 scroll-reveal scroll-reveal-delay-1">
             <div class="flex items-start justify-between gap-4 mb-6">
               <div class="flex items-start gap-4">
                 <div class="rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 p-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-6a2 2 0 012-2h6m-3-3h6v6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H9a2 2 0 00-2 2v12a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-3 mb-2">
+                    <h3 class="text-2xl font-bold">Simple SO</h3>
+                    <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30">Featured</span>
+                  </div>
+                  <p class="text-slate-300">Kiosk / POS System</p>
+                  <p class="text-sm text-slate-400 mt-1">Zensho HSC • Jan 2026 – Mar 2026</p>
+                </div>
+              </div>
+              <a
+                href="https://github.com/Elite-mtthanh/SIMPLE-SO"
+                target="_blank"
+                rel="noreferrer"
+                class="card-hover inline-flex items-center gap-2 rounded-xl glass px-4 py-3 text-sm font-semibold hover:bg-white/10"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12 2a10 10 0 00-3.162 19.49c.5.092.683-.217.683-.483 0-.237-.009-.866-.014-1.7-2.782.604-3.369-1.34-3.369-1.34-.455-1.157-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.004.071 1.532 1.031 1.532 1.031.892 1.528 2.341 1.087 2.91.832.091-.646.35-1.087.636-1.337-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.682-.103-.253-.446-1.27.098-2.646 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844a9.56 9.56 0 012.504.337c1.909-1.294 2.748-1.025 2.748-1.025.546 1.376.203 2.393.1 2.646.64.698 1.028 1.591 1.028 2.682 0 3.842-2.338 4.687-4.566 4.936.359.309.679.919.679 1.852 0 1.337-.012 2.415-.012 2.743 0 .268.18.58.688.481A10 10 0 0012 2z" clip-rule="evenodd" />
+                </svg>
+                View Code
+              </a>
+            </div>
+
+            <p class="text-slate-300 leading-relaxed mb-6">
+              Simple SO is a kiosk/POS web application used in restaurant environments, allowing customers to place orders through a self-service interface and enabling staff to manage orders, menu availability, and table information.
+            </p>
+
+            <div class="mb-6">
+              <div class="text-sm font-semibold mb-3 text-slate-300">Tech Stack</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-lg bg-indigo-500/15 px-3 py-1.5 text-sm font-medium text-indigo-200 ring-1 ring-indigo-400/20">VueJS</span>
+                <span class="rounded-lg bg-indigo-500/15 px-3 py-1.5 text-sm font-medium text-indigo-200 ring-1 ring-indigo-400/20">TypeScript</span>
+                <span class="rounded-lg bg-emerald-500/15 px-3 py-1.5 text-sm font-medium text-emerald-200 ring-1 ring-emerald-400/20">SQLite</span>
+                <span class="rounded-lg bg-emerald-500/15 px-3 py-1.5 text-sm font-medium text-emerald-200 ring-1 ring-emerald-400/20">JSON</span>
+                <span class="rounded-lg bg-purple-500/15 px-3 py-1.5 text-sm font-medium text-purple-200 ring-1 ring-purple-400/20">Android WebView</span>
+              </div>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-2">
+              <div class="glass rounded-xl p-5">
+                <div class="flex items-center gap-2 mb-4">
+                  <div class="rounded-lg bg-indigo-500/20 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div class="font-semibold">Frontend Contributions</div>
+                </div>
+                <ul class="space-y-2 text-sm text-slate-300">
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">→</span><span>Developed frontend for kiosk/POS application using VueJS & TypeScript</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">→</span><span>Implemented event-driven navigation instead of Vue Router for fullscreen kiosk flow</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">→</span><span>Designed touch-friendly UI for mouse and tablet interaction</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">→</span><span>Worked with menu, option, allergen, and ordering flow in frontend implementation</span></li>
+                </ul>
+              </div>
+
+              <div class="glass rounded-xl p-5">
+                <div class="flex items-center gap-2 mb-4">
+                  <div class="rounded-lg bg-purple-500/20 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <div class="font-semibold">Architecture Highlights</div>
+                </div>
+                <ul class="space-y-2 text-sm text-slate-300">
+                  <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">→</span><span>Layered architecture: UI – Logic – Service – Model</span></li>
+                  <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">→</span><span>Page lifecycle handled with keep-alive and activated/deactivated flow</span></li>
+                  <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">→</span><span>Centralized event system with GlobalEvent, TopLogic, and PageStack</span></li>
+                  <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">→</span><span>Hands-on experience with real production codebase and workflow</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- LearnSphere -->
+          <article class="glass rounded-3xl p-8 card-hover border-2 border-emerald-500/20 scroll-reveal scroll-reveal-delay-2">
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="flex items-start gap-4">
+                <div class="rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 p-4">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path d="M12 14l9-5-9-5-9 5 9 5z" />
                     <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -699,10 +690,10 @@
                 <div>
                   <div class="flex items-center gap-3 mb-2">
                     <h3 class="text-2xl font-bold">LearnSphere</h3>
-                    <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30">Featured</span>
+                    <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30">Personal Project</span>
                   </div>
-                  <p class="text-slate-300">eLearning Platform with E-commerce</p>
-                  <p class="text-sm text-slate-400 mt-1">Personal Project • June 2024 – Present</p>
+                  <p class="text-slate-300">E-learning Platform</p>
+                  <p class="text-sm text-slate-400 mt-1">June 2024 – Present</p>
                 </div>
               </div>
               <a
@@ -719,25 +710,23 @@
             </div>
 
             <p class="text-slate-300 leading-relaxed mb-6">
-              Production-grade LMS + e-commerce platform featuring course management, progress tracking, quizzes/flashcards, 
-              real-time chat, VNPay payment integration, automated revenue sharing (70/30 split), and AI-powered quiz generation using Google Gemini API.
+              LearnSphere is a full-featured e-learning platform that supports end-to-end online education, including course and lesson management, quizzes, progress tracking, certification, real-time chat, payment integration, and AI-powered quiz generation.
             </p>
 
-            <!-- Tech Stack -->
             <div class="mb-6">
               <div class="text-sm font-semibold mb-3 text-slate-300">Tech Stack</div>
               <div class="flex flex-wrap gap-2">
-                <span class="rounded-lg bg-indigo-500/15 px-3 py-1.5 text-sm font-medium text-indigo-200 ring-1 ring-indigo-400/20">Laravel</span>
                 <span class="rounded-lg bg-indigo-500/15 px-3 py-1.5 text-sm font-medium text-indigo-200 ring-1 ring-indigo-400/20">VueJS</span>
-                <span class="rounded-lg bg-indigo-500/15 px-3 py-1.5 text-sm font-medium text-indigo-200 ring-1 ring-indigo-400/20">MySQL</span>
-                <span class="rounded-lg bg-emerald-500/15 px-3 py-1.5 text-sm font-medium text-emerald-200 ring-1 ring-emerald-400/20">VNPay</span>
-                <span class="rounded-lg bg-emerald-500/15 px-3 py-1.5 text-sm font-medium text-emerald-200 ring-1 ring-emerald-400/20">WebSockets</span>
+                <span class="rounded-lg bg-indigo-500/15 px-3 py-1.5 text-sm font-medium text-indigo-200 ring-1 ring-indigo-400/20">Ant Design</span>
+                <span class="rounded-lg bg-indigo-500/15 px-3 py-1.5 text-sm font-medium text-indigo-200 ring-1 ring-indigo-400/20">TailwindCSS</span>
+                <span class="rounded-lg bg-emerald-500/15 px-3 py-1.5 text-sm font-medium text-emerald-200 ring-1 ring-emerald-400/20">Laravel</span>
+                <span class="rounded-lg bg-emerald-500/15 px-3 py-1.5 text-sm font-medium text-emerald-200 ring-1 ring-emerald-400/20">MySQL</span>
+                <span class="rounded-lg bg-purple-500/15 px-3 py-1.5 text-sm font-medium text-purple-200 ring-1 ring-purple-400/20">VNPay API</span>
                 <span class="rounded-lg bg-purple-500/15 px-3 py-1.5 text-sm font-medium text-purple-200 ring-1 ring-purple-400/20">Gemini API</span>
-                <span class="rounded-lg bg-purple-500/15 px-3 py-1.5 text-sm font-medium text-purple-200 ring-1 ring-purple-400/20">Soketi</span>
+                <span class="rounded-lg bg-purple-500/15 px-3 py-1.5 text-sm font-medium text-purple-200 ring-1 ring-purple-400/20">WebSockets</span>
               </div>
             </div>
 
-            <!-- Grid Layout for details -->
             <div class="grid gap-4 md:grid-cols-2">
               <div class="glass rounded-xl p-5">
                 <div class="flex items-center gap-2 mb-4">
@@ -746,29 +735,13 @@
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
-                  <div class="font-semibold">Key Features</div>
+                  <div class="font-semibold">Frontend Features</div>
                 </div>
                 <ul class="space-y-2 text-sm text-slate-300">
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400 mt-1">→</span>
-                    <span>Course & content management system</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400 mt-1">→</span>
-                    <span>VNPay payment with IPN validation</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400 mt-1">→</span>
-                    <span>Real-time chat using Soketi</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400 mt-1">→</span>
-                    <span>AI quiz generation (Gemini API)</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400 mt-1">→</span>
-                    <span>Revenue sharing (70/30 split)</span>
-                  </li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">→</span><span>Course and lesson navigation UI</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">→</span><span>Quiz system with auto-grading interface</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">→</span><span>Progress tracking, certificates, and admin dashboard</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">→</span><span>Responsive multi-feature UI with clean component structure</span></li>
                 </ul>
               </div>
 
@@ -782,111 +755,10 @@
                   <div class="font-semibold">Technical Highlights</div>
                 </div>
                 <ul class="space-y-2 text-sm text-slate-300">
-                  <li class="flex items-start gap-2">
-                    <span class="text-purple-400 mt-1">→</span>
-                    <span>RESTful API architecture</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-purple-400 mt-1">→</span>
-                    <span>Database design & optimization</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-purple-400 mt-1">→</span>
-                    <span>Secure payment processing</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-purple-400 mt-1">→</span>
-                    <span>Real-time event broadcasting</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-purple-400 mt-1">→</span>
-                    <span>Clean code architecture</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- IMTA Project -->
-          <article class="glass rounded-3xl p-8 card-hover scroll-reveal scroll-reveal-delay-2">
-            <div class="flex items-start justify-between gap-4 mb-5">
-              <div class="flex items-start gap-4">
-                <div class="rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 p-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="flex items-center gap-3 mb-2">
-                    <h3 class="text-2xl font-bold">Online Course Platform</h3>
-                    <span class="rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-300 ring-1 ring-indigo-400/30">Internship</span>
-                  </div>
-                  <p class="text-slate-300">IMTA Tech</p>
-                  <p class="text-sm text-slate-400 mt-1">Team Project (10 members) • Sep 2023 – Dec 2023</p>
-                </div>
-              </div>
-            </div>
-
-            <p class="text-slate-300 leading-relaxed mb-6">
-              Contributed to a professional online course platform at IMTA Tech. Worked in an Agile/Scrum environment with 
-              Git workflow, focusing on backend development with Laravel and supporting multilingual content preparation.
-            </p>
-
-            <!-- Tech Stack -->
-            <div class="mb-6">
-              <div class="text-sm font-semibold mb-3 text-slate-300">Tech Stack</div>
-              <div class="flex flex-wrap gap-2">
-                <span class="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium ring-1 ring-white/10">Laravel</span>
-                <span class="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium ring-1 ring-white/10">JavaScript</span>
-                <span class="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium ring-1 ring-white/10">TailwindCSS</span>
-                <span class="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium ring-1 ring-white/10">MySQL</span>
-                <span class="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium ring-1 ring-white/10">Git</span>
-                <span class="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium ring-1 ring-white/10">Scrum</span>
-              </div>
-            </div>
-
-            <div class="grid gap-4 md:grid-cols-2">
-              <div class="glass rounded-xl p-5">
-                <div class="font-semibold mb-3 text-sm">Contributions</div>
-                <ul class="space-y-2 text-sm text-slate-300">
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400">✓</span>
-                    <span>Backend development with Laravel</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400">✓</span>
-                    <span>Multilingual content conversion</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400">✓</span>
-                    <span>Image optimization & management</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-400">✓</span>
-                    <span>Git workflow & Scrum ceremonies</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="glass rounded-xl p-5">
-                <div class="font-semibold mb-3 text-sm">Learning Outcomes</div>
-                <ul class="space-y-2 text-sm text-slate-300">
-                  <li class="flex items-start gap-2">
-                    <span class="text-indigo-400">→</span>
-                    <span>Professional teamwork skills</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-indigo-400">→</span>
-                    <span>Documentation-driven learning</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-indigo-400">→</span>
-                    <span>Agile/Scrum methodology</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-indigo-400">→</span>
-                    <span>Real-world project experience</span>
-                  </li>
+                  <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">→</span><span>RESTful API integration across multiple modules</span></li>
+                  <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">→</span><span>Real-time chat using Soketi and Laravel Echo</span></li>
+                  <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">→</span><span>VNPay payment flow and transaction handling</span></li>
+                  <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">→</span><span>AI-powered quiz generation via Google Gemini API</span></li>
                 </ul>
               </div>
             </div>
@@ -901,36 +773,67 @@
           <span class="text-xs text-slate-400">Work</span>
         </div>
 
-        <div class="mt-5 rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-lg font-semibold">IMTA Tech – Web Developer Intern</div>
-              <div class="text-sm text-slate-300">06/2023 – 12/2023</div>
-            </div>
-            <span class="rounded-full bg-white/10 px-3 py-1 text-xs ring-1 ring-white/10">Outsourcing company</span>
-          </div>
-
-          <div class="mt-4 grid gap-4 md:grid-cols-2">
-            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-              <div class="text-sm font-semibold">First 3 months</div>
-              <ul class="mt-2 space-y-1 text-sm text-slate-300">
-                <li>• Read Laravel documentation and practiced</li>
-                <li>• Learned Git skills</li>
-                <li>• Improved teamwork skills</li>
-                <li>• Learned VueJS and TailwindCSS</li>
-              </ul>
+        <div class="mt-5 grid gap-4">
+          <article class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 card-hover">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-lg font-semibold">Zensho HSC (Zensho Group) – Frontend Intern</div>
+                <div class="text-sm text-slate-300">01/2026 – 03/2026</div>
+              </div>
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs ring-1 ring-white/10">Restaurant Tech</span>
             </div>
 
-            <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-              <div class="text-sm font-semibold">Working style</div>
-              <ul class="mt-2 space-y-1 text-sm text-slate-300">
-                <li>• Git workflow</li>
-                <li>• Scrum methodology</li>
-                <li>• Documentation-driven learning</li>
-                <li>• Collaboration in team environment</li>
-              </ul>
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+                <div class="text-sm font-semibold">Project</div>
+                <p class="mt-2 text-sm leading-6 text-slate-300">
+                  Worked on <span class="font-semibold text-white">Simple SO</span>, a kiosk/POS web application for restaurant environments with self-ordering and staff support features.
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+                <div class="text-sm font-semibold">What I worked on</div>
+                <ul class="mt-2 space-y-1 text-sm text-slate-300">
+                  <li>• VueJS & TypeScript frontend</li>
+                  <li>• Event-driven navigation using mitt</li>
+                  <li>• Touch-friendly UI and ordering flow</li>
+                  <li>• Menu, option, allergen, and staff interaction features</li>
+                </ul>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <article class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 card-hover">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-lg font-semibold">IMTA Tech – Web Developer Intern</div>
+                <div class="text-sm text-slate-300">06/2023 – 12/2023</div>
+              </div>
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs ring-1 ring-white/10">Outsourcing company</span>
+            </div>
+
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+                <div class="text-sm font-semibold">Main work</div>
+                <ul class="mt-2 space-y-1 text-sm text-slate-300">
+                  <li>• Worked with VueJS, TailwindCSS, and Laravel</li>
+                  <li>• Helped build a basic e-commerce website</li>
+                  <li>• Integrated frontend with backend APIs</li>
+                  <li>• Followed Git workflow and Scrum process</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+                <div class="text-sm font-semibold">What I gained</div>
+                <ul class="mt-2 space-y-1 text-sm text-slate-300">
+                  <li>• Practical experience with VueJS and TailwindCSS</li>
+                  <li>• Team collaboration and documentation reading</li>
+                  <li>• Better problem-solving in real project flow</li>
+                  <li>• Understanding of Agile/Scrum environment</li>
+                </ul>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -944,7 +847,7 @@
         <div class="mt-5 grid gap-4 md:grid-cols-2">
           <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
             <div class="text-lg font-semibold">University of Greenwich</div>
-            <div class="mt-1 text-sm text-slate-300">Information Technology (IT) • 2021 – 2025 • Final-year student</div>
+            <div class="mt-1 text-sm text-slate-300">Information Technology (IT) • 2021 – 2025 • Graduated</div>
           </div>
 
           <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
@@ -965,15 +868,15 @@
           <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 md:col-span-2">
             <div class="text-sm font-semibold">Quick message</div>
             <p class="mt-2 text-sm text-slate-300">
-              I’m available for Intern / Fresher Web Developer roles. If you’d like to discuss my projects or collaboration, feel free to reach out.
+              I’m currently looking for Frontend Intern opportunities. If you’d like to discuss my projects or collaboration, feel free to reach out.
             </p>
 
             <div class="mt-5 flex flex-wrap gap-3">
               <a
                 class="btn-primary inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900"
-                href="mailto:truongvjp195@gmail.com"
+                href="mailto:nguyentruonguog.dev@gmail.com"
               >
-                truongvjp195@gmail.com
+                nguyentruonguog.dev@gmail.com
               </a>
 
               <a
@@ -991,8 +894,8 @@
               <a class="block rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10 hover:bg-white/10" href="https://github.com/Nguyenvantruong203" target="_blank" rel="noreferrer">
                 GitHub /Nguyenvantruong203
               </a>
-              <a class="block rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10 hover:bg-white/10" href="#projects">
-                Projects section
+              <a class="block rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10 hover:bg-white/10" href="https://github.com/Elite-mtthanh/SIMPLE-SO" target="_blank" rel="noreferrer">
+                Simple SO repository
               </a>
               <a class="block rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10 hover:bg-white/10" href="#top">
                 Back to top ↑
@@ -1018,38 +921,33 @@
     </main>
 
     <script>
-      // Set current year
       document.getElementById("year").textContent = new Date().getFullYear();
-      
-      // Scroll reveal animation using IntersectionObserver
+
       const observerOptions = {
         threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        rootMargin: "0px 0px -50px 0px",
       };
-      
+
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            // Optionally unobserve after revealing for better performance
+            entry.target.classList.add("revealed");
             observer.unobserve(entry.target);
           }
         });
       }, observerOptions);
-      
-      // Observe all elements with scroll-reveal class
-      document.querySelectorAll('.scroll-reveal').forEach(el => {
+
+      document.querySelectorAll(".scroll-reveal").forEach((el) => {
         observer.observe(el);
       });
-      
-      // Add smooth hover effect to nav links
-      const navLinks = document.querySelectorAll('nav a');
-      navLinks.forEach(link => {
-        link.addEventListener('mouseenter', function() {
-          this.style.transform = 'translateY(-2px)';
+
+      const navLinks = document.querySelectorAll("nav a");
+      navLinks.forEach((link) => {
+        link.addEventListener("mouseenter", function () {
+          this.style.transform = "translateY(-2px)";
         });
-        link.addEventListener('mouseleave', function() {
-          this.style.transform = 'translateY(0)';
+        link.addEventListener("mouseleave", function () {
+          this.style.transform = "translateY(0)";
         });
       });
     </script>
